@@ -24,6 +24,9 @@ print ""
 print "==> CLI Tools"
 
 if $os == "windows" {
+    # update apps even while running (e.g. nu, when topgrade runs from nu): each version has its own dir
+    ^scoop config ignore_running_processes true
+
     let scoopfile = ($dotfiles_dir | path join "scoopfile.json")
     if ($scoopfile | path exists) {
         info "Importing scoop packages..."
@@ -69,6 +72,14 @@ if $os == "windows" {
         }
     } else {
         warn "winget or wingetfile.json not found -- skipping winget import"
+    }
+
+    # topgrade's `winget upgrade --all` fails on these without admin.
+    # Claude updates itself; WSL is updated by topgrade's wsl_update step.
+    if (has-command "winget") {
+        for id in ["Anthropic.Claude", "Microsoft.WSL"] {
+            try { ^winget pin add --id $id --force | ignore; success $"winget pin: ($id)" } catch { warn $"winget pin failed: ($id)" }
+        }
     }
 
     # Fork ships no CLI; shim its version-stable `current` junction into ~/.local/bin.
@@ -169,44 +180,7 @@ if (has-command "mise") {
 print ""
 print "==> Shell Integrations (vendor autoload)"
 
-let vendor_dir = ($nu."data-dir" | path join "vendor" "autoload")
-mkdir $vendor_dir
-
-if (has-command "zoxide") {
-    info "Generating zoxide.nu..."
-    try {
-        ^zoxide init nushell | save --force ($vendor_dir | path join "zoxide.nu")
-        success "zoxide.nu generated"
-    } catch {
-        warn "zoxide init generation failed"
-    }
-} else {
-    warn "zoxide not found -- skipping zoxide.nu"
-}
-
-if (has-command "mise") {
-    info "Generating mise.nu..."
-    try {
-        ^mise activate nu | save --force ($vendor_dir | path join "mise.nu")
-        success "mise.nu generated"
-    } catch {
-        warn "mise init generation failed"
-    }
-} else {
-    warn "mise not found -- skipping mise.nu"
-}
-
-if (has-command "starship") {
-    info "Generating starship.nu..."
-    try {
-        ^starship init nu | save --force ($vendor_dir | path join "starship.nu")
-        success "starship.nu generated"
-    } catch {
-        warn "starship init generation failed"
-    }
-} else {
-    warn "starship not found -- skipping starship.nu"
-}
+^$nu.current-exe ($dotfiles_dir | path join "scripts" "shell-integrations.nu")
 
 # ── GitHub ────────────────────────────────────────────────────────────────────
 

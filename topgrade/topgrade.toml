@@ -4,8 +4,24 @@
 [misc]
 # allowlist: topgrade runs every detected step by default (~200). Steps whose tool is absent are skipped,
 # so this one list covers macOS and Windows. Run anything else on demand: topgrade --only <step>
-only = ["brew_formula", "brew_cask", "scoop", "winget", "rustup", "cargo", "custom_commands"]
+only = [
+  "scoop", "winget", "wsl_update", # Windows (provision.nu pins WSL in winget: it needs admin there)
+  "brew_formula", "brew_cask",     # macOS
+  "rustup", "cargo",
+  "custom_commands",
+]
+# topgrade itself is updated by scoop/brew
+no_self_update = true
+
+[windows]
+# lets scoop replace topgrade.exe while it runs
+self_rename = true
 
 [commands]
-# scoped to ~ so project-local pins aren't bumped. ";" not "&&": "&&" is a syntax error in nushell
+# scoped to ~ so project-local pins aren't bumped
+# `;` not `&&`: works in PowerShell 5.1 (Windows), sh/zsh and nu
 "Mise upgrade (global)" = "cd ~; mise upgrade"
+
+[post_commands]
+# tools' init output goes stale after upgrades
+"Nushell integrations" = "nu ~/dotfiles/scripts/shell-integrations.nu"
