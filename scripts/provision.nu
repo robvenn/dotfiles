@@ -175,6 +175,28 @@ if (has-command "mise") {
     warn "mise not found -- skipping runtime installation"
 }
 
+# ── Python (uv) ───────────────────────────────────────────────────────────────
+# CPython, exposed as `python` and `python3` in `uv python dir --bin`
+# (~/.local/bin by default; scoop's uv uses its own persist/uv/python/shims).
+# Without a version, uv is satisfied by any installed Python, so pin the minor here
+# and bump it by hand. `uv python upgrade` picks up patch releases.
+let python_version = "3.15"
+
+print ""
+print "==> Python"
+
+if (has-command "uv") {
+    info $"Installing Python ($python_version) with uv..."
+    try {
+        ^uv python install $python_version --default --preview-features python-install-default
+        success $"Python installed \(python, python3 in (^uv python dir --bin | str trim))"
+    } catch {
+        warn "uv python install failed"
+    }
+} else {
+    warn "uv not found -- skipping Python installation"
+}
+
 # ── Vendor Autoload (Shell Integrations) ──────────────────────────────────────
 
 print ""

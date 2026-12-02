@@ -71,6 +71,10 @@
             "Source": "main"
         },
         {
+            "Name": "jq",
+            "Source": "main"
+        },
+        {
             "Name": "marksman",
             "Source": "main"
         },

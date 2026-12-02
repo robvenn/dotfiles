@@ -36,12 +36,13 @@ function Add-ToUserPath {
     param([string]$Dir)
     $current = [Environment]::GetEnvironmentVariable('Path', 'User')
     $entries = @($current -split ';' | Where-Object { $_ -ne '' })
-    if ($entries -contains $Dir) {
-        Write-Success "PATH already contains $Dir"
+    if ($entries[0] -eq $Dir) {
+        Write-Success "PATH already starts with $Dir"
         return
     }
-    # Prepend so it wins over stale machine-local shims.
-    $updated = (@($Dir) + $entries) -join ';'
+    # Prepend so it wins over stale shims and WindowsApps stubs.
+    # An installer may have appended it already: move that entry to the front.
+    $updated = (@($Dir) + ($entries | Where-Object { $_ -ne $Dir })) -join ';'
     [Environment]::SetEnvironmentVariable('Path', $updated, 'User')
     $env:Path = "$Dir;$env:Path"
     Write-Success "PATH += $Dir"
