@@ -176,8 +176,7 @@ if (has-command "mise") {
 }
 
 # ── Python (uv) ───────────────────────────────────────────────────────────────
-# CPython, exposed as `python` and `python3` in `uv python dir --bin`
-# (~/.local/bin by default; scoop's uv uses its own persist/uv/python/shims).
+# CPython, exposed as `python` and `python3` in `uv python dir --bin`.
 # Without a version, uv is satisfied by any installed Python, so pin the minor here
 # and bump it by hand. `uv python upgrade` picks up patch releases.
 let python_version = "3.15"
@@ -186,13 +185,33 @@ print ""
 print "==> Python"
 
 if (has-command "uv") {
+    if $os == "windows" {
+        # Scoop's uv sets UV_* folders as user env vars, which only new processes see.
+        # Load them so this install lands where later shells and topgrade look.
+        load-env (registry query --hkcu Environment | where name =~ '^UV_' | reduce -f {} {|it, acc| $acc | insert $it.name $it.value })
+    }
+
     info $"Installing Python ($python_version) with uv..."
     try {
         ^uv python install $python_version --default --preview-features python-install-default
-        success $"Python installed \(python, python3 in (^uv python dir --bin | str trim))"
+        success "Python installed"
     } catch {
         warn "uv python install failed"
     }
+
+    let python_bin = (^uv python dir --bin | str trim)
+    if $os == "windows" {
+        # Scoop does not put its Python shim folder on PATH. Prepend it if missing,
+        # so it wins over the WindowsApps Store stubs.
+        with-env { PYTHON_BIN: $python_bin } {
+            ^powershell -NoProfile -Command '
+                $p = @([Environment]::GetEnvironmentVariable("Path", "User") -split ";" | Where-Object { $_ })
+                if ($p -notcontains $env:PYTHON_BIN) {
+                    [Environment]::SetEnvironmentVariable("Path", ((@($env:PYTHON_BIN) + $p) -join ";"), "User")
+                }'
+        }
+    }
+    success $"python, python3 in ($python_bin)"
 } else {
     warn "uv not found -- skipping Python installation"
 }
