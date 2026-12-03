@@ -21,6 +21,7 @@ self_rename = true
 # scoped to ~ so project-local pins aren't bumped
 # `;` not `&&`: works in PowerShell 5.1 (Windows), sh/zsh and nu
 "Mise upgrade (global)" = "cd ~; mise upgrade"
+"Python upgrade" = "uv python upgrade"
 
 [post_commands]
 # tools' init output goes stale after upgrades
