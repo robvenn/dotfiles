@@ -7,6 +7,15 @@
                     "PackageIdentifier": "Fork.Fork"
                 },
                 {
+                    "PackageIdentifier": "Google.Chrome"
+                },
+                {
+                    "PackageIdentifier": "Mozilla.Firefox"
+                },
+                {
+                    "PackageIdentifier": "SlackTechnologies.Slack"
+                },
+                {
                     "PackageIdentifier": "ZedIndustries.Zed"
                 }
             ],
