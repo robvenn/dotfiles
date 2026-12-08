@@ -33,6 +33,16 @@ killall Dock 2>/dev/null || true
 
 # Keyboard
 defaults write NSGlobalDomain "AppleKeyboardUIMode" -int 2                      # Full keyboard navigation
+defaults write NSGlobalDomain "ApplePressAndHoldEnabled" -bool false            # Held keys repeat, accents via Option dead keys
+
+# Text input: no rewriting of typed code
+defaults write NSGlobalDomain "NSAutomaticSpellingCorrectionEnabled" -bool false
+defaults write NSGlobalDomain "NSAutomaticQuoteSubstitutionEnabled" -bool false
+defaults write NSGlobalDomain "NSAutomaticDashSubstitutionEnabled" -bool false
+
+# Menu bar
+defaults -currentHost write com.apple.controlcenter "Sound" -int 18             # Always show volume
+killall ControlCenter 2>/dev/null || true
 
 # Screenshots
 defaults write com.apple.screencapture "show-thumbnail" -bool false
