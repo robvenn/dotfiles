@@ -2,6 +2,9 @@
 # Stage 1 bootstrap for macOS. Idempotent.
 set -euo pipefail
 
+# Skip brew's [y/n] prompts; env.sh isn't on disk yet.
+export HOMEBREW_NO_ASK=1
+
 REPO_URL="https://github.com/robvenn/dotfiles.git"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 DOTFILES_DIR="$(dirname "$SCRIPT_DIR")"
@@ -129,7 +132,7 @@ elif [ -t 0 ]; then
         git_email="$(ask "Git email (GitHub noreply address recommended)")"
     done
     cat > "$local_toml" << EOF
-packages = ["shell", "zsh", "nushell", "git", "ssh", "editorconfig", "bat", "ripgrep", "fzf", "mise", "helix", "zed", "starship", "topgrade"]
+packages = ["shell", "zsh", "nushell", "git", "ssh", "editorconfig", "bat", "ripgrep", "fzf", "mise", "helix", "zed", "starship", "topgrade", "ghostty"]
 
 [variables]
 default_name = $(toml_str "$git_name")

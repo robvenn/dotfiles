@@ -257,6 +257,13 @@ if not (has-command "gh") {
     }
 }
 
+# Bootstrap clones over HTTPS (no SSH key yet); switch now that gh set one up.
+let remote = ((do { ^git -C $dotfiles_dir remote get-url origin } | complete).stdout | str trim)
+if ($remote | str starts-with "https://github.com/") and (has-command "gh") and ((do { ^gh auth status } | complete).exit_code == 0) {
+    ^git -C $dotfiles_dir remote set-url origin ($remote | str replace "https://github.com/" "git@github.com:")
+    success "dotfiles remote switched to SSH"
+}
+
 # ── Summary ───────────────────────────────────────────────────────────────────
 
 print ""

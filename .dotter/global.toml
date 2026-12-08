@@ -64,3 +64,6 @@ depends = []
 
 [topgrade.files]
 "topgrade/topgrade.toml" = "~/.config/topgrade.toml"
+
+[ghostty.files]
+"ghostty/config" = "~/.config/ghostty/config"

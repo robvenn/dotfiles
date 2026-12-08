@@ -1,0 +1,2 @@
+# Nushell cannot be a login shell: zsh loads env and PATH, then hands over.
+command = zsh -lc "exec nu"
