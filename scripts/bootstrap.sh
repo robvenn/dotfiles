@@ -204,6 +204,8 @@ echo "==> Stage 2"
 
 provision_script="$DOTFILES_DIR/scripts/provision.nu"
 if [ -f "$provision_script" ]; then
+    # Load XDG vars and PATH, so provision.nu writes where interactive shells look.
+    . "$DOTFILES_DIR/shell/env.sh"
     info "Invoking provision.nu..."
     nu "$provision_script"
 else

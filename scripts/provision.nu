@@ -105,7 +105,8 @@ if (has-command "rustup") {
             ^$installer -y --default-toolchain stable
             rm $installer
         } else {
-            ^bash -c "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain stable"
+            # zprofile sources ~/.cargo/env; stop rustup appending it to the linked shell files.
+            ^bash -c "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path --default-toolchain stable"
         }
         success "rustup installed"
     } catch {
