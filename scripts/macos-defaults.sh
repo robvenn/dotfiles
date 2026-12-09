@@ -8,11 +8,13 @@ osascript -e 'tell application "System Settings" to quit' 2>/dev/null || true
 sleep 1
 
 # Finder
+defaults write com.apple.finder "AppleShowAllFiles" -bool true                  # Show hidden files
 defaults write NSGlobalDomain "AppleShowAllExtensions" -bool true
 defaults write com.apple.finder "ShowPathbar" -bool true
 defaults write com.apple.finder "ShowStatusBar" -bool true
 defaults write com.apple.finder "FXPreferredViewStyle" -string "Nlsv"           # List view
 defaults write com.apple.finder "_FXSortFoldersFirst" -bool true
+defaults write com.apple.finder "NewWindowTarget" -string "PfHm"                # New windows open home folder
 defaults write com.apple.finder "FXDefaultSearchScope" -string "SCcf"           # Search current folder
 defaults write com.apple.finder "FXEnableExtensionChangeWarning" -bool false
 defaults write NSGlobalDomain "NSDocumentSaveNewDocumentsToCloud" -bool false
