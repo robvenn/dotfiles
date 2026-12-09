@@ -42,3 +42,6 @@ TAGS
 # Patch artifacts
 *.orig
 *.rej
+
+# Claude Code
+**/.claude/.cc-writes/
