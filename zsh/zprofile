@@ -12,6 +12,8 @@ fi
 
 command -v mise >/dev/null 2>&1 && eval "$(mise activate zsh --shims)"
 
+[ -d "$HOME/.docker/bin" ] && export PATH="$PATH:$HOME/.docker/bin"
+
 [ -d "$HOME/.local/bin" ] && export PATH="$HOME/.local/bin:$PATH"
 
 ulimit -Sn 8192 2>/dev/null

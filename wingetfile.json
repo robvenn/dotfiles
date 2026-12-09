@@ -4,6 +4,9 @@
         {
             "Packages": [
                 {
+                    "PackageIdentifier": "Docker.DockerDesktop"
+                },
+                {
                     "PackageIdentifier": "Fork.Fork"
                 },
                 {
@@ -11,6 +14,9 @@
                 },
                 {
                     "PackageIdentifier": "Mozilla.Firefox"
+                },
+                {
+                    "PackageIdentifier": "Obsidian.Obsidian"
                 },
                 {
                     "PackageIdentifier": "SlackTechnologies.Slack"
