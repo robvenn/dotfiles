@@ -27,6 +27,7 @@ brew "uv"
 brew "zellij"
 brew "zoxide"
 
+cask "cryptomator"
 cask "docker-desktop"
 cask "firefox"
 cask "fork"

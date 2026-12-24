@@ -4,6 +4,9 @@
         {
             "Packages": [
                 {
+                    "PackageIdentifier": "Cryptomator.Cryptomator"
+                },
+                {
                     "PackageIdentifier": "Docker.DockerDesktop"
                 },
                 {
@@ -20,6 +23,9 @@
                 },
                 {
                     "PackageIdentifier": "SlackTechnologies.Slack"
+                },
+                {
+                    "PackageIdentifier": "WinFsp.WinFsp"
                 },
                 {
                     "PackageIdentifier": "ZedIndustries.Zed"
