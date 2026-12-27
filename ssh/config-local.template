@@ -1,6 +1,7 @@
-# Machine-specific SSH — values from .dotter/local.toml [ssh.variables]
+# Machine-specific SSH — values from .dotter/local.toml [variables]
+# Rendered by Dotter. Put extra hosts in ~/.ssh/config.hosts.
 
-Host github.com
+Host github.com github.com-personal
     IdentityFile {{ssh_identity_file}}
     HostName {{ssh_github_hostname}}
     Port {{ssh_github_port}}

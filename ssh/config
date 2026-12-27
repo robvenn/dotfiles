@@ -1,12 +1,13 @@
+# Rendered by Dotter from ssh/config-local.template. Do not edit it by hand.
 Include config.local
+# Untracked. Add client and other extra hosts here. SSH ignores it when missing.
+Include config.hosts
 
 # Personal GitHub — explicit host alias for testing and optional use
 Host github.com-personal
     HostName github.com
     User git
     IdentitiesOnly yes
-
-# Additional host aliases are in ~/.ssh/config.local
 
 # Default GitHub — identity resolved via config.local
 Host github.com
