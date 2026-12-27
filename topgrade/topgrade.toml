@@ -10,12 +10,7 @@ only = [
   "rustup", "cargo",
   "custom_commands",
 ]
-# topgrade itself is updated by scoop/brew
-no_self_update = true
-
-[windows]
-# lets scoop replace topgrade.exe while it runs
-self_rename = true
+# topgrade itself is updated by scoop/brew: the self_update step stays off this list
 
 [commands]
 # scoped to ~ so project-local pins aren't bumped
